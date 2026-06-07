@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rehab Plan Review</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-copy">
+        <p class="eyebrow">Clinician-guided review workspace</p>
+        <h1>Rehab Plan Review</h1>
+        <p>
+          Review sample clinician-provided exercise blocks, scan safety notes, and prepare questions for a licensed care team.
+        </p>
+      </div>
+      <div class="header-status" aria-label="Review scope">
+        <span class="status-dot" aria-hidden="true"></span>
+        Review only
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="safety-panel" aria-labelledby="safety-title">
+        <div>
+          <p class="eyebrow">Safety disclaimer</p>
+          <h2 id="safety-title">This tool supports sample plan review, not diagnosis or medical tracking.</h2>
+        </div>
+        <p>
+          Use this page to organize rehab plan details before discussing them with a licensed clinician. Stop an exercise and seek professional guidance if symptoms worsen, pain is sharp, or new numbness, swelling, dizziness, or weakness appears.
+        </p>
+      </section>
+
+      <section class="filter-panel" aria-labelledby="filters-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Review filters</p>
+            <h2 id="filters-title">Find a plan to review</h2>
+          </div>
+          <button class="ghost-button" type="button" id="resetFilters">Reset filters</button>
+        </div>
+
+        <div class="filters">
+          <label class="field" for="searchInput">
+            <span>Search plans</span>
+            <input id="searchInput" type="search" placeholder="Try knee, balance, post-op, equipment" autocomplete="off">
+          </label>
+
+          <label class="field" for="bodyAreaFilter">
+            <span>Body area</span>
+            <select id="bodyAreaFilter">
+              <option value="all">All body areas</option>
+            </select>
+          </label>
+
+          <label class="field" for="difficultyFilter">
+            <span>Difficulty</span>
+            <select id="difficultyFilter">
+              <option value="all">All difficulties</option>
+            </select>
+          </label>
+
+          <label class="field" for="equipmentFilter">
+            <span>Equipment</span>
+            <select id="equipmentFilter">
+              <option value="all">All equipment</option>
+            </select>
+          </label>
+
+          <label class="field" for="statusFilter">
+            <span>Plan status</span>
+            <select id="statusFilter">
+              <option value="all">All plan statuses</option>
+            </select>
+          </label>
+
+          <label class="field" for="durationFilter">
+            <span>Duration</span>
+            <select id="durationFilter">
+              <option value="all">Any duration</option>
+              <option value="0-5">0-5 minutes</option>
+              <option value="6-10">6-10 minutes</option>
+              <option value="11+">11+ minutes</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <div class="review-layout">
+        <section class="results-panel" aria-labelledby="results-title">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Results</p>
+              <h2 id="results-title">Exercise blocks available for review</h2>
+            </div>
+            <span class="result-count" id="resultCount" aria-live="polite"></span>
+          </div>
+          <ul class="results-list" id="resultsList" aria-label="Exercise blocks"></ul>
+          <div class="empty-state" id="emptyState" hidden>
+            <h3>No exercise blocks match those filters.</h3>
+            <p>Try a broader body area or search for visible details such as equipment, plan status, or safety notes.</p>
+            <button type="button" id="emptyReset">Show all exercise blocks</button>
+          </div>
+        </section>
+
+        <aside class="detail-panel" aria-labelledby="detail-title">
+          <p class="eyebrow">Selected detail</p>
+          <div id="detailContent" aria-live="polite" aria-atomic="true">
+            <h2 id="detail-title">Select an exercise block</h2>
+            <p class="muted">Choose a result to review its instructions summary, safety note, equipment needs, plan-provided status, and next action.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
